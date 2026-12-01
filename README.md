@@ -24,8 +24,9 @@
 14. 优雅的暗黑模式切换动画
 15. 随时区自动切换暗黑模式功能
 ## 预览图
-<a href="https://files.seeusercontent.com/2026/11/15/u8gT/pc-preview-haze.png" target="_blank"><img src="https://files.seeusercontent.com/2026/11/15/u8gT/pc-preview-haze.png" alt="pc-preview-haze.png" title="pc-preview-haze.png"></a>
+<a href="https://files.seeusercontent.com/2026/12/01/hDp9/pc-light.webp" target="_blank"><img src="https://files.seeusercontent.com/2026/12/01/hDp9/pc-light.webp" alt="pc-light.webp" title="pc-light.webp"></a>
 
+<a href="https://files.seeusercontent.com/2026/12/01/ad6Y/pc-dark.webp" target="_blank"><img src="https://files.seeusercontent.com/2026/12/01/ad6Y/pc-dark.webp" alt="pc-dark.webp" title="pc-dark.webp"></a>
 ## 已知问题与兼容性
 - 当页面处于加载的时候，左右遮罩层中间可能会有一道难以察觉的细线
 - 在使用部分 Edge 浏览器访问时，自定义指针左侧可能存在闪烁光标， Chrome 及 Firefox 无此问题
@@ -70,6 +71,3 @@ GPL-3.0 license © [Leapan](https://github.com/Leapan-01)
 背景图片是在 https://bggenerator.com/ 生成的哦
 <br>点点 star 谢谢喵(/▽＼)
 <br>咱是笨蛋喵
-
-
-
