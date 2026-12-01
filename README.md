@@ -20,7 +20,9 @@
 10. 主卡片的呼吸“灯”效果和随多重混合 Sin 波浮动效果
 11. 主卡片在无焦点时轻微浮动效果
 12. 自定义指针特色小圆点样式
-
+13. 现代化的暗黑模式配色
+14. 优雅的暗黑模式切换动画
+15. 随时区自动切换暗黑模式功能
 ## 预览图
 <a href="https://files.seeusercontent.com/2026/11/15/u8gT/pc-preview-haze.png" target="_blank"><img src="https://files.seeusercontent.com/2026/11/15/u8gT/pc-preview-haze.png" alt="pc-preview-haze.png" title="pc-preview-haze.png"></a>
 
@@ -35,8 +37,7 @@
 4. 完善 404 页面
 5. 添加留言板 
 6. 添加惯性滚动功能
-7. 添加浅色/深色模式自动切换功能
-8. 添加还有其他我没想到的功能
+7. 添加还有其他我没想到的功能
 
 ## 自定义配置
 本项目现已支持**统一配置文件** ，只需编辑 `js/config.js` 文件即可：
