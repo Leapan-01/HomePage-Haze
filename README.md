@@ -19,11 +19,14 @@
 9. 背景发光浮尘效果
 10. 主卡片的呼吸“灯”效果和随多重混合 Sin 波浮动效果
 11. 主卡片在无焦点时轻微浮动效果
-12. 指针特色小圆点样式
-
+12. 自定义指针特色小圆点样式
+13. 现代化的暗黑模式配色
+14. 优雅的暗黑模式切换动画
+15. 随时区自动切换暗黑模式功能
 ## 预览图
-<a href="https://files.seeusercontent.com/2026/11/15/u8gT/pc-preview-haze.png" target="_blank"><img src="https://files.seeusercontent.com/2026/11/15/u8gT/pc-preview-haze.png" alt="pc-preview-haze.png" title="pc-preview-haze.png"></a>
+<a href="https://files.seeusercontent.com/2026/12/01/hDp9/pc-light.webp" target="_blank"><img src="https://files.seeusercontent.com/2026/12/01/hDp9/pc-light.webp" alt="pc-light.webp" title="pc-light.webp"></a>
 
+<a href="https://files.seeusercontent.com/2026/12/01/ad6Y/pc-dark.webp" target="_blank"><img src="https://files.seeusercontent.com/2026/12/01/ad6Y/pc-dark.webp" alt="pc-dark.webp" title="pc-dark.webp"></a>
 ## 已知问题与兼容性
 - 当页面处于加载的时候，左右遮罩层中间可能会有一道难以察觉的细线
 - 在使用部分 Edge 浏览器访问时，自定义指针左侧可能存在闪烁光标， Chrome 及 Firefox 无此问题
@@ -35,8 +38,7 @@
 4. 完善 404 页面
 5. 添加留言板 
 6. 添加惯性滚动功能
-7. 添加浅色/深色模式自动切换功能
-8. 添加还有其他我没想到的功能
+7. 添加还有其他我没想到的功能
 
 ## 自定义配置
 本项目现已支持**统一配置文件** ，只需编辑 `js/config.js` 文件即可：
