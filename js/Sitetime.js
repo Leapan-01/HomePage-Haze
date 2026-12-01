@@ -1,22 +1,19 @@
-(function(){
-    var configDate = window.$config && window.$config.footer && window.$config.footer.startDate;
-    var startDate = new Date(configDate || '2024-02-22T23:43:41').getTime();
+(function () {
+    'use strict';
+    // 绝对时间戳计算
+    const startTime = Date.parse(window.$config.footer.startDate || '2024-02-22T23:43:41+08:00');
+    const uptime = document.getElementById('uptime');
 
-    function Sitetime() {
-        var now = new Date().getTime(); 
-        var elapsed = now - startDate; 
+    function updateUptime() {
+        const elapsed = Date.now() - startTime;
+        const seconds = Math.floor(elapsed / 1000) % 60;
+        const minutes = Math.floor(elapsed / 60000) % 60;
+        const hours = Math.floor(elapsed / 3600000) % 24;
+        const days = Math.floor(elapsed / 86400000);
 
-        var days = Math.floor(elapsed / (1000 * 60 * 60 * 24));
-        var hours = Math.floor((elapsed % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        var minutes = Math.floor((elapsed % (1000 * 60 * 60)) / (1000 * 60));
-        var seconds = Math.floor((elapsed % (1000 * 60)) / 1000);
-
-        document.getElementById('uptime').textContent = '本站已稳定运行 ' +
-            days + ' 天 ' +
-            hours + ' 小时 ' +
-            minutes + ' 分钟 ' +
-            seconds + ' 秒';
+        uptime.textContent = `本站已稳定运行 ${days} 天 ${hours} 小时 ${minutes} 分钟 ${seconds} 秒`;
     }
-    Sitetime();
-    setInterval(Sitetime, 1000);
+
+    updateUptime();
+    setInterval(updateUptime, 1000);
 })();

@@ -2,19 +2,19 @@
     'use strict';
 
     if (window.__hazeCursorLoaded) return;
-
+    // 鼠标颜色跟随主题
     const CURSOR_STYLE = `
         * { cursor: none !important; }
         #cursor {
             position: fixed; left: 0; top: 0; width: 18px; height: 18px;
-            background: var(--vp-c-text-1, #3c3c43); border-radius: 8px;
+            background: var(--cursor-color, #3c3c43); border-radius: 8px;
             opacity: .25; z-index: 99999998; pointer-events: none;
             transform: translate(-50%, -50%); transition: .2s ease-in-out;
             transition-property: background, opacity, transform;
         }
         #cursor-dot {
             position: fixed; left: 0; top: 0; width: 10px; height: 10px;
-            background: gray; border-radius: 999px; z-index: 99999999;
+            background: var(--cursor-dot, gray); border-radius: 999px; z-index: 99999999;
             pointer-events: none; transform: translate(-50%, -50%);
             transition: opacity .2s ease-in-out;
         }

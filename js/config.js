@@ -20,8 +20,11 @@ window.$config = {
         // 网站图标（Favicon），显示在浏览器标签页标题旁边，支持相对路径或图片外链
         favicon: "https://files.seeusercontent.com/2026/09/27/A8ne/Head.webp",
 
-        // 全屏背景壁纸图片链接，支持本地相对路径或外链图床
-        background: "https://files.seeusercontent.com/2026/09/27/M2xq/backgroundhaze.webp"
+        // 浅色模式全屏背景壁纸，支持本地相对路径或外链图床
+        background: "https://files.seeusercontent.com/2026/09/27/M2xq/backgroundhaze.webp",
+
+        // 深色模式背景壁纸；暂不填写时自动沿用 background
+        backgroundDark: ""
     },
 
     // --------------------------------------------------------------------------
@@ -67,8 +70,8 @@ window.$config = {
     // 3. 页脚版权与建站运行统计
     // --------------------------------------------------------------------------
     footer: {
-        // 建站起始时间，格式为 'YYYY-MM-DDTHH:mm:ss'（将自动计算并实时刷新网站稳定运行的天/时/分/秒）
-        startDate: "2024-02-22T23:43:41",
+        // 建站起始时间必须包含时区偏移，浏览器会换算成绝对时间，避免不同地区解析出不同起点
+        startDate: "2024-02-22T23:43:41+08:00",
 
         // 异次元之旅（开往）配置
         travel: {
@@ -123,8 +126,14 @@ window.$config = {
                 if (favicon) favicon.href = cfg.site.favicon;
             }
             if (cfg.site.background) {
-                const bg = document.getElementById('bg');
-                if (bg) bg.style.backgroundImage = `url('${cfg.site.background}')`;
+                const rootStyle = document.documentElement.style;
+                rootStyle.setProperty('--site-background-light', `url("${cfg.site.background}")`);
+
+                if (cfg.site.backgroundDark) {
+                    rootStyle.setProperty('--site-background-dark', `url("${cfg.site.backgroundDark}")`);
+                } else {
+                    rootStyle.removeProperty('--site-background-dark');
+                }
             }
         }
 

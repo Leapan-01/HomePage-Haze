@@ -25,7 +25,7 @@
         const isCoarsePointer = () => coarsePointerQuery.matches;
         const motionIsReduced = () => reduceMotionQuery.matches;
         const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
+        // 辉光语义变量
         if (!document.getElementById('living-haze-card-style')) {
             const style = document.createElement('style');
             style.id = 'living-haze-card-style';
@@ -44,9 +44,9 @@
                     inset: -30px -25px -34px; /*光晕*/
                     border-radius: 38px;
                     background: radial-gradient(ellipse at 50% 48%,
-                        rgba(103, 202, 255, .34) 0%,
-                        rgba(211, 245, 255, .23) 37%,
-                        rgba(255, 240, 183, .16) 58%,
+                        var(--haze-glow-cyan, rgba(103, 202, 255, .34)) 0%,
+                        var(--haze-glow-white, rgba(211, 245, 255, .23)) 37%,
+                        var(--haze-glow-gold, rgba(255, 240, 183, .16)) 58%,
                         rgba(255, 255, 255, 0) 78%); /*淡出*/
                     filter: blur(17px);
                     opacity: var(--haze-glow-opacity, ${GLOW_REST});
