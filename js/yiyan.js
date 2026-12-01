@@ -15,9 +15,13 @@
             const res = await fetch(api);
             const data = await res.json();
 
+            if (!data || typeof data.hitokoto !== 'string') {
+                throw new Error('Invalid hitokoto response structure');
+            }
+
             const sentence = data.hitokoto;
-            const author = data.from_who || '';
-            const work = data.from || '';
+            const author = typeof data.from_who === 'string' ? data.from_who : '';
+            const work = typeof data.from === 'string' ? data.from : '';
 
             let attribution = '';
             if (author && work) {
