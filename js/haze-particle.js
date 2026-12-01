@@ -10,7 +10,20 @@
         let w, h, dpr, rafId = null;
         let lastTime = 0;   // 上一帧时间
         let lastDust = 0;   // 浮尘上次绘制时间
-        let fxClear = true; // 点击层YesOrNo已经清干净
+        let fxClear = true; // 点击层是否已经清干净
+        let palette = readThemePalette();
+
+        function readThemePalette() {
+            const styles = getComputedStyle(document.documentElement);
+            const read = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+
+            return {
+                gold: read('--fx-dust-gold', '225, 169, 83'),
+                blue: read('--fx-dust-blue', '104, 177, 222'),
+                highlight: read('--fx-dust-highlight', '239, 250, 255'),
+                ripple: read('--fx-ripple', '100, 200, 255')
+            };
+        }
 
         function setup(canvas, id, z) {
             canvas.id = id;
@@ -44,7 +57,11 @@
 
         function makeDust() {
             const glow = Math.random() < 0.16;//粒子出现概率
-            const gold = Math.random() < 0.12;
+            const tint = Math.random() < 0.12
+                ? 'gold'
+                : Math.random() < 0.5
+                    ? 'blue'
+                    : 'highlight';
 
             return {
                 x: Math.random() * w,
@@ -55,11 +72,7 @@
                 phase: Math.random() * 6.28,
                 a: 0.42 + Math.random() * 0.34,//粒子透明度
                 glow,
-                color: gold
-                    ? '225,169,83'
-                    : Math.random() < 0.5
-                        ? '104,177,222'
-                        : '239,250,255'
+                tint
             };
         }
 
@@ -126,9 +139,10 @@
                     ? 0.72 + Math.sin(t * 0.0015 + p.phase) * 0.28
                     : 1;
 
-                b.fillStyle = `rgba(${p.color},${p.a * pulse})`;
+                const color = palette[p.tint];
+                b.fillStyle = `rgba(${color},${p.a * pulse})`;
                 b.shadowBlur = p.glow ? 9 : 0;//粒子光晕
-                b.shadowColor = `rgba(${p.color},0.75)`;
+                b.shadowColor = `rgba(${color},0.75)`;
 
                 b.beginPath();
                 b.arc(p.x, p.y, p.r, 0, 6.283);
@@ -150,6 +164,11 @@
             });
 
             for (let i = 0; i < 10; i++) { //numbers
+                const colorKey = Math.random() < 0.16
+                    ? 'gold'
+                    : Math.random() < 0.5
+                        ? 'blue'
+                        : 'highlight';
                 particles.push({
                     x: e.clientX,
                     y: e.clientY,
@@ -157,7 +176,7 @@
                     vy: (Math.random() - 0.5) * 6,
                     r: Math.random() * 5 + 2,
                     a: 1, //粒子透明度
-                    color: `hsl(${Math.random() * 40 + 180},80%,70%)`
+                    color: `rgba(${palette[colorKey]},1)`
                 });
             }
 
@@ -183,7 +202,7 @@
 
                 c.beginPath();
                 c.arc(p.x, p.y, p.r, 0, 6.283);
-                c.strokeStyle = `rgba(100,200,255,${p.a})`; //涟漪颜色
+                c.strokeStyle = `rgba(${palette.ripple},${p.a})`; //涟漪颜色
                 c.lineWidth = 2;
                 c.stroke();
 
@@ -262,6 +281,19 @@
                 lastTime = 0;
                 lastDust = 0;
             } else {
+                start();
+            }
+        });
+
+        document.addEventListener('haze:themechange', () => {
+            palette = readThemePalette();
+            clearEffects();
+            dust.length = 0;
+
+            if (w && h) {
+                const count = w <= 768 ? 38 : 64;
+                while (dust.length < count) dust.push(makeDust());
+                drawDust(0, 0);
                 start();
             }
         });
