@@ -25,9 +25,9 @@
     --text-hover: rgb(32, 32, 32);
     --button-text: rgba(47, 47, 47, 0.8);
     --button-pressed-text: rgba(255, 255, 255, 0.9);
-    --footer-text: rgba(60, 60, 60, 0.4);
-    --footer-accent: #e8b600;
-    --footer-quote: #b8a37d;
+    --footer-text: #3c3c3c;
+    --footer-accent: #5b4700;
+    --footer-quote: #54462d;
     --surface-hover: rgba(255, 255, 255, 0.15);
     --surface-pressed: rgba(0, 0, 0, 0.15);
     --uptime-surface: rgba(255, 245, 220, 0.3);
