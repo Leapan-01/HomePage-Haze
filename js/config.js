@@ -82,11 +82,11 @@ window.$config = {
             title: "异次元之旅-跃迁-我们一起去萌站成员的星球旅行吧！"
         },
 
-        // 萌ICP 备案信息
+        // (萌) ICP 备案信息
         icp: {
             enable: true, // 是否开启此项展示（true: 开启, false: 关闭）
             text: "萌ICP备20243222号",
-            url: "https://icp.gov.moe/?keyword=20243222"
+            url: "https://icp.gov.moe/20243222.html"
         },
 
         // 备用站 / 镜像站链接
